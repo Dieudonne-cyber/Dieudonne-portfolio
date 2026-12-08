@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code editor | MUGABWAMBERE Dieudonne</title>
+<meta name="description" content="How I set up Visual Studio Code for this website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="top-nav">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side">
+  <a class="brand" href="index.html">MUGABWAMBERE Dieudonne<small>Documentation portfolio</small></a>
+  <nav aria-label="Main menu"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="week01-git.html">Git and GitHub</a></li><li><a href="week01-editor.html" aria-current="page">Code editor</a></li><li><a href="week02-website.html">Building this website</a></li><li><a href="public-speaking.html">Public speaking</a></li></ul></nav>
+</header>
+<main id="main">
+<header class="page-head"><p class="kicker">Task 2 · Week 1</p><h1>Code editor</h1><p class="lead">Installing Visual Studio Code, using its terminal, previewing pages live and committing from Source Control.</p></header><nav class="toc" aria-label="On this page"><ul><li><a href="#assignment">The assignment</a></li><li><a href="#what-i-did">What I did</a></li><li><a href="#problems">Problems and how I solved them</a></li><li><a href="#learned">What I learned</a></li><li><a href="#files">Files and references</a></li></ul></nav><section id="assignment"><h2>1. The assignment</h2>
+<p>Install a code editor, open my repository folder in it, use the built-in terminal for Git commands, install a live preview extension, and make at least one commit from the Source Control panel.</p>
+</section><section id="what-i-did"><h2>2. What I did</h2><ol class="steps">
+<li><h3>Install Visual Studio Code</h3>
+<p>I chose Visual Studio Code because it is free, works on every operating system, has a built-in terminal and Git support, and has a large library of extensions. I downloaded it from <a href="https://code.visualstudio.com/">code.visualstudio.com</a> and installed it with the default options.</p></li>
+<li><h3>Open my repository folder</h3>
+<p>I opened the folder with <strong>File → Open Folder</strong>. You can also do it from the terminal:</p>
+<div class="code-label">Open the current folder in VS Code</div><pre><code>cd Dieudonne-cyber.github.io
+code .</code></pre>
+<figure class="shot"><img src="../images/assignments/editor-01-open-folder.png" alt="VS Code with my repository folder open in the Explorer panel" loading="lazy"><figcaption>My repository open in VS Code.</figcaption></figure></li>
+<li><h3>Use the built-in terminal</h3>
+<p>I opened the terminal with <kbd>Ctrl</kbd> + <kbd>`</kbd> and ran my Git commands there, so I did not need to switch windows.</p>
+<div class="code-label">Git commands run inside VS Code</div><pre><code>git status
+git pull origin main</code></pre></li>
+<li><h3>Install a live preview extension</h3>
+<p>I opened the Extensions panel (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>), searched for <strong>Live Server</strong> and clicked Install. Then I right-clicked <code>index.html</code> and chose <strong>Open with Live Server</strong>. The page opens in the browser and refreshes every time I save.</p>
+<figure class="shot"><img src="../images/assignments/editor-02-live-server.png" alt="VS Code Extensions panel showing Live Server installed" loading="lazy"><figcaption>Live Server installed.</figcaption></figure></li>
+<li><h3>Commit from the Source Control panel</h3>
+<p>I changed a file, opened the Source Control panel (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>), clicked <strong>+</strong> next to the file to stage it, typed a message, clicked <strong>Commit</strong>, then <strong>Sync Changes</strong> to push.</p>
+<figure class="shot"><img src="../images/assignments/editor-03-source-control.png" alt="VS Code Source Control panel with a staged file and a commit message" loading="lazy"><figcaption>Committing from the Source Control panel.</figcaption></figure></li></ol></section><section id="ext"><h2>Extensions I added and why</h2><div class="table-wrap"><table><thead><tr><th scope='col'>Extension</th><th scope='col'>Why I added it</th></tr></thead><tbody><tr><td>Live Server</td><td>Refreshes the browser automatically while I edit HTML and CSS.</td></tr><tr><td><span class="fill">[Extension name]</span></td><td><span class="fill">[Why you added it]</span></td></tr><tr><td><span class="fill">[Extension name]</span></td><td><span class="fill">[Why you added it]</span></td></tr></tbody></table></div></section><section id="workspace"><h2>My workspace</h2><figure class="shot"><img src="../images/assignments/editor-04-workspace.png" alt="VS Code window with the website open beside a browser showing the live page" loading="lazy"><figcaption>My workspace: code on the left, the live site on the right.</figcaption></figure></section><section id="problems"><h2>3. Problems and how I solved them</h2>
+<p class="note">Replace this example with a real problem you met.</p>
+<h3><span class="fill">Live Server did not open the page</span></h3>
+<p><span class="fill">What happened and the fix, for example: the browser opened an empty directory listing because I had opened the wrong folder. I used File → Open Folder and chose the repository root.</span></p></section><section id="learned"><h2>4. What I learned</h2><p><span class="fill">[In your own words: how the editor, terminal and Git work together, and which shortcut saved you the most time.]</span></p></section><section id="files"><h2>5. Files and references</h2>
+<ul>
+  <li><a href="https://code.visualstudio.com/docs">Visual Studio Code documentation</a></li>
+  <li><a href="https://code.visualstudio.com/docs/sourcecontrol/overview">VS Code: Source Control overview</a></li>
+  <li>Live Server extension by Ritwick Dey</li>
+  <li><span class="fill">[Add tutorials and people who helped you.]</span></li>
+</ul></section>
+<footer class="foot">
+  <p>Built by hand with HTML and CSS, hosted on GitHub Pages. Last updated 7 December 2026.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building this website | MUGABWAMBERE Dieudonne</title>
+<meta name="description" content="How I built and published this website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="top-nav">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side">
+  <a class="brand" href="index.html">MUGABWAMBERE Dieudonne<small>Documentation portfolio</small></a>
+  <nav aria-label="Main menu"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="week01-git.html">Git and GitHub</a></li><li><a href="week01-editor.html">Code editor</a></li><li><a href="week02-website.html" aria-current="page">Building this website</a></li><li><a href="public-speaking.html">Public speaking</a></li></ul></nav>
+</header>
+<main id="main">
+<header class="page-head"><p class="kicker">Task 3 · Week 1</p><h1>Building this website</h1><p class="lead">How I planned, wrote and published this site with hand-written HTML and CSS on GitHub Pages.</p></header><nav class="toc" aria-label="On this page"><ul><li><a href="#assignment">The assignment</a></li><li><a href="#what-i-did">What I did</a></li><li><a href="#problems">Problems and how I solved them</a></li><li><a href="#learned">What I learned</a></li><li><a href="#files">Files and references</a></li><li><a href="#feedback">Group review feedback</a></li></ul></nav><section id="assignment"><h2>1. The assignment</h2>
+<p>Build a personal documentation website with at least six pages and one menu that links them all, publish it with GitHub Pages, and keep every image under 300 kB.</p>
+</section><section id="what-i-did"><h2>2. What I did</h2><ol class="steps">
+<li><h3>Choose how to build it</h3>
+<p>I chose hand-written HTML and CSS. It has no build tools to install, every file is readable, and it teaches me how a web page really works. GitHub Pages can serve the files as they are. The trade-off is that the menu is repeated in every file, so a change to the menu means editing each page.</p></li>
+<li><h3>Plan the folder structure</h3>
+<p>I used lowercase file names with hyphens and no spaces, as the assignment asks.</p>
+<div class="code-label">Folder structure</div><pre><code>Dieudonne-cyber.github.io/
+├── index.html
+├── about.html
+├── public-speaking.html
+├── style.css
+├── assignments/
+│   ├── week01-git.html
+│   ├── week01-editor.html
+│   └── week02-website.html
+└── images/
+    ├── profile.jpg
+    ├── assignments/
+    └── public-speaking/</code></pre></li>
+<li><h3>Write the first page</h3>
+<p>I started with <code>index.html</code>: a basic HTML page with a title, a link to <code>style.css</code>, a menu, my name, my photo and one paragraph about me.</p>
+<div class="code-label">A minimal index.html</div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Home | MUGABWAMBERE Dieudonne&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;
+    &lt;a href=&quot;about.html&quot;&gt;About&lt;/a&gt;
+    &lt;a href=&quot;assignments/week01-git.html&quot;&gt;Git and GitHub&lt;/a&gt;
+    &lt;a href=&quot;assignments/week01-editor.html&quot;&gt;Code editor&lt;/a&gt;
+    &lt;a href=&quot;assignments/week02-website.html&quot;&gt;Building this website&lt;/a&gt;
+    &lt;a href=&quot;public-speaking.html&quot;&gt;Public speaking&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;h1&gt;MUGABWAMBERE Dieudonne&lt;/h1&gt;
+    &lt;img src=&quot;images/profile.jpg&quot; alt=&quot;Profile photo of MUGABWAMBERE Dieudonne&quot;&gt;
+    &lt;p&gt;One paragraph about me.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Pages inside <code>assignments/</code> use <code>../</code> in their links, because they sit one folder deeper.</p></li>
+<li><h3>Style it and add the other pages</h3>
+<p>I put all styling in one <code>style.css</code> so every page looks the same. I copied the page structure to create the other pages, changed the content, and added the same menu to each one.</p></li>
+<li><h3>Resize the photos</h3>
+<p>Before committing, I resized my profile photo so it is well under 300 kB. I can do this with an online tool such as Squoosh, or from the terminal with ImageMagick:</p>
+<div class="code-label">Resize and compress a photo</div><pre><code>magick input.jpg -resize 720x -quality 85 images/profile.jpg</code></pre>
+<p>I checked the size of each image before every commit.</p>
+<div class="code-label">Check file sizes</div><pre><code>ls -lh images/</code></pre></li>
+<li><h3>Publish with GitHub Pages</h3>
+<p>In the repository I opened <strong>Settings → Pages</strong>, set <strong>Source</strong> to <em>Deploy from a branch</em>, then chose branch <code>main</code> and folder <code>/ (root)</code>, and saved. After a minute or two the site appeared at <code>https://Dieudonne-cyber.github.io</code>.</p>
+<figure class="shot"><img src="../images/assignments/website-01-pages-settings.png" alt="GitHub Pages settings with source set to Deploy from a branch, main and root" loading="lazy"><figcaption>GitHub Pages settings.</figcaption></figure>
+<div class="code-label">Publishing is a push</div><pre><code>git add .
+git commit -m &quot;Add all six pages and stylesheet&quot;
+git push origin main</code></pre></li>
+<li><h3>Check the public address</h3>
+<p>I opened the live address in a private browser window, clicked every menu link, and confirmed that every image loads.</p>
+<figure class="shot"><img src="../images/assignments/website-02-live-site.png" alt="The live website open at Dieudonne-cyber.github.io in a browser" loading="lazy"><figcaption>The site live on the internet.</figcaption></figure></li></ol></section><section id="improve"><h2>What I would improve next</h2><ul><li><span class="fill">[For example: add a short description under each menu link]</span></li><li><span class="fill">[For example: make the menu a single shared file so I edit it once]</span></li></ul></section><section id="problems"><h2>3. Problems and how I solved them</h2>
+<p class="note">Replace this example with a real problem you met.</p>
+<h3><span class="fill">The page showed a 404 or old content after pushing</span></h3>
+<p><span class="fill">What happened and the fix, for example: GitHub Pages needs a minute to rebuild. I checked the Actions tab for the build, then refreshed with Ctrl + F5.</span></p></section><section id="learned"><h2>4. What I learned</h2><p><span class="fill">[In your own words: what you learned about HTML structure, relative links and publishing.]</span></p></section><section id="feedback"><h2>Group review feedback</h2>
+<p class="note">Complete this after your team review, as the group assignment asks.</p>
+<p><span class="fill">[Short paragraph: which two teammates reviewed my site, what feedback I received, and what I changed. Name them.]</span></p>
+<div class="table-wrap"><table><thead><tr><th scope='col'>Note</th><th scope='col'>What my teammate said</th><th scope='col'>What I changed</th></tr></thead><tbody><tr><td>Clear</td><td><span class="fill">[...]</span></td><td><span class="fill">[...]</span></td></tr><tr><td>Missing or confusing</td><td><span class="fill">[...]</span></td><td><span class="fill">[...]</span></td></tr><tr><td>Suggestion</td><td><span class="fill">[...]</span></td><td><span class="fill">[...]</span></td></tr></tbody></table></div></section><section id="files"><h2>5. Files and references</h2>
+<ul>
+  <li><a href="https://github.com/Dieudonne-cyber/Dieudonne-cyber.github.io">Source code of this site</a></li>
+  <li><a href="https://docs.github.com/en/pages">GitHub Docs: GitHub Pages</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development">MDN Web Docs: Learn web development</a></li>
+  <li><a href="https://squoosh.app/">Squoosh image compressor</a></li>
+  <li><span class="fill">[Add every tutorial, template or person you used.]</span></li>
+</ul></section>
+<footer class="foot">
+  <p>Built by hand with HTML and CSS, hosted on GitHub Pages. Last updated 7 December 2026.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>
